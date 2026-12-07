@@ -23,7 +23,7 @@ SAFE-NODE is a low-cost gas, flame and heat safety network built on the ESP32. I
 
 | Part | Status |
 |---|---|
-| Node circuit | Simulated in LabWired. See [`simulation/`](simulation/) |
+| Node circuit | Simulated in Wokwi. See [`simulation/`](simulation/) |
 | Carrier PCB rev 1.0 | KiCad 7 schematic and 2-layer layout complete. DRC shows 0 unconnected pads and 0 clearance errors. Gerbers are ready but no board has been built yet |
 | Firmware v0.1 (Arduino) | Runs in simulation. Gas and flame inputs are sampled; a hazard turns on the red LED and buzzer, and a fault turns on the yellow LED |
 | Firmware v1.0 (ESP-IDF, FreeRTOS, watchdog, LoRa) | Code complete; builds with ESP-IDF v5.2.3 (no warnings); decision logic unit-tested on a PC. **Not yet run on hardware** |
@@ -35,12 +35,19 @@ Open issues are tracked as AR-1 … AR-12 in Section VI-E of the technical docum
 
 ## Simulation
 
+The SAFE-NODE circuit can be tested in the browser using the Wokwi simulation. The Wokwi simulation project files are also included in the repository's Wokwi simulation folder.
+
 | Project | Link |
 |---|---|
-| `final`: complete node circuit | https://app.labwired.com/p/dharshinir2028/b2b2b0950f8219b71e729534c77f84a7 |
-| `final_slider_monitor`: same circuit with slide potentiometers on GPIO32/33 | https://app.labwired.com/p/963436e296210af24c3ec1ab57304f01 |
+| Wokwi: SAFE-NODE simulation | [Open Wokwi project](https://wokwi.com/projects/482765612911125505) |
 
-How to run it and what was verified: [`simulation/README.md`](simulation/README.md).
+### How to run the simulation
+
+1. Open the [SAFE-NODE Wokwi project](https://wokwi.com/projects/482765612911125505).
+2. Click the **Run** button in the Wokwi editor to start the simulation.
+3. Move the simulation's sliders to change the sensor input values and observe how the system responds to the variable sensor readings.
+
+Use the sliders while the simulation is running to test different sensor conditions.
 
 ## Hardware at a glance
 
@@ -107,7 +114,7 @@ Without `make` (for example on Windows): `cd host && python -m pytest -q`, then 
 | Host | Python 3.10+, packages in [`host/requirements.txt`](host/requirements.txt) (`paho-mqtt`, `flask`, `pyserial`, `requests`); Mosquitto MQTT broker (optional); Twilio account for SMS (optional) |
 | Hardware | KiCad 7 or later |
 | `tools/pcbgen` | KiCad 7 `pcbnew` Python module, Python 3.10+, `numpy` |
-| Simulation | Web browser (LabWired, links above) |
+| Simulation | Web browser (Wokwi, link above) |
 
 ## Build and run
 
